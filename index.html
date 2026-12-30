@@ -4,18 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Kopi Nusa, UMKM kopi lokal Pekalongan: espresso, kopi duren, dan kopi matcha. Buka setiap hari 09.00-22.00 WIB di Jl. Angkatan No. 66." />
-  <title>Kopi Nusa</title>
+  <title>Kopi Nusa — Kedai Kopi Lokal Pekalongan</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/app.js" defer></script>
 </head>
 <body>
- 
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
-      <div class="live-clock-widget" aria-label="Waktu operasional real-time">
+      <div class="live-clock-widget" role="group" aria-label="Waktu operasional real-time">
         <time id="live-clock-text" class="clock-text">Memuat waktu...</time>
         <label for="timezone-select" class="sr-only">Pilih Zona Waktu</label>
         <select id="timezone-select" class="timezone-select" aria-label="Pilih zona waktu Indonesia">
@@ -24,7 +23,10 @@
           <option value="Asia/Jayapura" data-label="WIT">WIT</option>
         </select>
       </div>
-      <a class="brand" href="index.html">Kopi Nusa</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-word">Kopi Nusa</span>
+      </a>
       <button type="button" id="toggle-tema" class="theme-icon-btn" aria-label="Aktifkan mode gelap" title="Ubah tema">🌙</button>
       <ul>
         <li><a aria-current="page" href="index.html">Beranda</a></li>
@@ -36,99 +38,238 @@
     </nav>
   </header>
 
-  <main id="konten" class="page">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <p class="eyebrow">UMKM Pekalongan</p>
-        <h1 id="hero-title">Kopi Nusa</h1>
-        <p>Kopi lokal pilihan untuk teman belajar, bekerja, dan berdiskusi.</p>
-        <button id="promoButton" type="button">Lihat promo hari ini</button>
-      </div>
+  <main id="konten" class="page page-home">
+    <section class="hero hero-home" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-content">
+          <h1 id="hero-title"><span>Kopi</span><span class="hero-title-accent">Nusa</span></h1>
+          <p class="hero-lead">Dari Jl. Angkatan, Pekalongan: espresso yang jujur, Kopi Duren yang berani, dan meja panjang untuk belajar, kerja, atau ngobrol sampai malam.</p>
 
-      <img class="hero-image" src="assets/images/americano.jpeg" alt="Segelas americano panas bercrema keemasan di atas meja kayu, ditemani biji kopi dan sendok" width="736" height="1104" />
+          <div class="hero-actions">
+            <a class="btn-hero" href="produk.html">
+              Lihat menu &amp; pesan
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button id="promoButton" class="promo-chip" type="button">
+              <span class="promo-code">KOPINUSA20</span>
+              <span class="promo-copy">Diskon 20% semua menu</span>
+            </button>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Buka tiap hari</dt>
+              <dd>09.00–22.00 WIB</dd>
+            </div>
+            <div>
+              <dt>Mampir ke</dt>
+              <dd>Jl. Angkatan No. 66, Pekalongan</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <span class="hero-ring" aria-hidden="true"></span>
+          <figure class="hero-figure">
+            <img class="hero-image" src="assets/images/americano.jpeg" alt="Segelas americano panas bercrema keemasan di atas meja kayu, ditemani biji kopi dan sendok" width="736" height="1104" />
+            <figcaption>
+              <span>Americano Kopi Nusa</span>
+              <span>200 ml · Rp 18.000</span>
+            </figcaption>
+          </figure>
+          <p class="hero-side-note" aria-hidden="true">Pekalongan · Jawa Tengah</p>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="produk-title">
-      <h2 id="produk-title">Produk Unggulan</h2>
-      <div class="product-list product-grid">
-        <article class="product-card">
-          <h3>Americano</h3>
-          <p>Espresso murni yang diseduh dengan air panas, menghasilkan rasa tegas dengan crema keemasan.</p>
-          <p class="product-size">Cup 200 ml</p>
-          <p class="price">Rp 18.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Americano ke pesanan">Tambah ke Pesanan</button>
-        </article>
-
-        <article class="product-card">
-          <h3>Kopi Duren Spesial</h3>
-          <p>Espresso, susu segar, dan daging durian asli yang lembut dalam satu sajian menyegarkan.</p>
-          <p class="product-size">Botol 250 ml</p>
-          <p class="price">Rp 25.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Kopi Duren Spesial ke pesanan">Tambah ke Pesanan</button>
-        </article>
-
-        <article class="product-card">
-          <h3>Kopi Matcha</h3>
-          <p>Matcha premium berpadu espresso dan susu segar, disajikan dingin dengan lapisan rasa yang seimbang.</p>
-          <p class="product-size">Cup 250 ml</p>
-          <p class="price">Rp 23.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Kopi Matcha ke pesanan">Tambah ke Pesanan</button>
-        </article>
-
-        <article class="product-card">
-          <h3>Kopi Tubruk Signature</h3>
-          <p>Rasa klasik dengan aroma kuat untuk teman memulai hari.</p>
-          <p class="product-size">Cup 200 ml</p>
-          <p class="price">Rp 18.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Kopi Tubruk Signature ke pesanan">Tambah ke Pesanan</button>
-        </article>
-
-        <article class="product-card">
-          <h3>Cold Brew Aren</h3>
-          <p>Minuman kopi dingin dengan manis aren yang seimbang.</p>
-          <p class="product-size">Botol 250 ml</p>
-          <p class="price">Rp 22.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Cold Brew Aren ke pesanan">Tambah ke Pesanan</button>
-        </article>
-
-        <article class="product-card">
-          <h3>Es Kopi Susu Nusa</h3>
-          <p>Perpaduan espresso arabika dan susu segar dengan gula aren organik.</p>
-          <p class="product-size">Cup 250 ml</p>
-          <p class="price">Rp 20.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Es Kopi Susu Nusa ke pesanan">Tambah ke Pesanan</button>
-        </article>
-
-        <article class="product-card">
-          <h3>Kopi Pandan Latte</h3>
-          <p>Kombinasi unik espresso, susu segar, dan aroma pandan wangi alami.</p>
-          <p class="product-size">Cup 250 ml</p>
-          <p class="price">Rp 23.000</p>
-          <button class="order-button" type="button" aria-label="Tambah Kopi Pandan Latte ke pesanan">Tambah ke Pesanan</button>
-        </article>
+    <div class="flavor-band" aria-label="Menu khas Kopi Nusa">
+      <div class="shell flavor-list">
+        <span>Americano</span>
+        <span>Kopi Duren Spesial</span>
+        <span>Kopi Matcha</span>
+        <span>Cold Brew Aren</span>
       </div>
+    </div>
 
-      <aside id="ringkasanPesanan" class="order-summary" aria-labelledby="ringkasan-title" hidden>
-        <h3 id="ringkasan-title">Ringkasan Pesanan</h3>
-        <ul id="daftarPesanan" class="order-list"></ul>
-        <p class="order-total">Subtotal: <span id="subtotalPesanan">Rp 0</span></p>
-        <p id="infoDiskon" class="order-discount" hidden></p>
-        <p class="order-total">Total: <strong id="totalPesanan">Rp 0</strong></p>
-        <button id="pesanWhatsApp" class="whatsapp-button" type="button">Pesan via WhatsApp</button>
-        <button id="kosongkanPesanan" type="button">Kosongkan Pesanan</button>
-      </aside>
+    <section class="menu-section" aria-labelledby="produk-title">
+      <div class="shell">
+        <div class="section-intro section-intro-split">
+          <h2 id="produk-title">Menu yang bikin balik lagi.</h2>
+          <p>Tujuh pilihan dengan rasa yang jelas dan porsi yang jujur. Klik menu untuk memasukkannya ke ringkasan pesanan, lalu lanjutkan lewat WhatsApp.</p>
+        </div>
+
+        <div class="menu-layout">
+          <div class="product-list product-grid">
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Americano</h3>
+                <p>Espresso murni diseduh air panas. Tegas, bersih, dengan crema keemasan.</p>
+                <p class="product-size">Cup 200 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 18.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Americano ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Kopi Duren Spesial</h3>
+                <p>Espresso, susu segar, dan daging durian asli yang lembut. Legit, tanpa rasa palsu.</p>
+                <p class="product-size">Botol 250 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 25.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Kopi Duren Spesial ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Kopi Matcha</h3>
+                <p>Matcha premium berpadu espresso dan susu segar, disajikan dingin dengan lapisan rasa yang seimbang.</p>
+                <p class="product-size">Cup 250 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 23.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Kopi Matcha ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Kopi Tubruk Signature</h3>
+                <p>Rasa klasik dengan aroma kuat. Teman paling jujur untuk memulai pagi.</p>
+                <p class="product-size">Cup 200 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 18.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Kopi Tubruk Signature ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Cold Brew Aren</h3>
+                <p>Kopi dingin dengan manis aren yang seimbang. Ringan diminum siang hari.</p>
+                <p class="product-size">Botol 250 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 22.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Cold Brew Aren ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Es Kopi Susu Nusa</h3>
+                <p>Perpaduan espresso arabika dan susu segar dengan gula aren organik.</p>
+                <p class="product-size">Cup 250 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 20.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Es Kopi Susu Nusa ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-info">
+                <h3>Kopi Pandan Latte</h3>
+                <p>Kombinasi unik espresso, susu segar, dan aroma pandan wangi alami.</p>
+                <p class="product-size">Cup 250 ml</p>
+              </div>
+              <div class="product-buy">
+                <p class="price">Rp 23.000</p>
+                <button class="order-button" type="button" aria-label="Tambah Kopi Pandan Latte ke pesanan">Tambah <span aria-hidden="true">+</span></button>
+              </div>
+            </article>
+          </div>
+
+          <aside id="ringkasanPesanan" class="order-summary" aria-labelledby="ringkasan-title" hidden>
+            <h3 id="ringkasan-title">Ringkasan Pesanan</h3>
+            <ul id="daftarPesanan" class="order-list"></ul>
+            <p class="order-total">Subtotal: <span id="subtotalPesanan">Rp 0</span></p>
+            <p id="infoDiskon" class="order-discount" hidden></p>
+            <p class="order-total order-total-grand">Total: <strong id="totalPesanan">Rp 0</strong></p>
+            <button id="pesanWhatsApp" class="whatsapp-button" type="button">Pesan via WhatsApp</button>
+            <button id="kosongkanPesanan" type="button">Kosongkan Pesanan</button>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <section id="kontak" aria-labelledby="kontak-title">
-      <h2 id="kontak-title">Kontak Singkat</h2>
-      <p>Buka setiap hari: 09.00 - 22.00 WIB</p>
-      <p>Lokasi: Jl. Angkatan No. 66, Pekalongan</p>
-      <p><a href="tentang.html">Baca profil dan nilai Kopi Nusa</a></p>
+    <section class="story-teaser" aria-labelledby="cerita-title">
+      <div class="shell story-teaser-grid">
+        <div class="story-collage" aria-hidden="true">
+          <img class="story-photo story-photo-main" src="assets/images/kopi-matcha.jpeg" alt="" width="736" height="981" loading="lazy" />
+          <img class="story-photo story-photo-small" src="assets/images/kopi-duren.jpeg" alt="" width="236" height="354" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <h2 id="cerita-title">Bukan cuma kopi susu.</h2>
+          <p>Kami mengambil biji Nusantara, menyeduhnya di depan meja, dan membiarkan rasanya bicara. Kalau penasaran kenapa Kopi Duren Spesial ada di menu, ceritanya dimulai dari dapur kecil kami di Pekalongan.</p>
+          <a class="text-link" href="tentang.html">Kenali Kopi Nusa
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="visit-section" aria-labelledby="kontak-title">
+      <div class="shell visit-grid">
+        <div class="visit-copy">
+          <h2 id="kontak-title">Mampir, jangan cuma lihat layar.</h2>
+          <p>Meja kami buka setiap hari. Datang untuk kerja santai, ngobrol, atau sekadar menikmati kopi yang baru diseduh.</p>
+          <div class="visit-actions">
+            <a class="btn-gold" href="kontak.html">Lihat kontak &amp; lokasi</a>
+            <a class="btn-ghost-light" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+          </div>
+        </div>
+        <div class="visit-board">
+          <div class="visit-board-row">
+            <span class="visit-label">Alamat</span>
+            <address>Jl. Angkatan No. 66,<br>Pekalongan, Jawa Tengah</address>
+          </div>
+          <div class="visit-board-row">
+            <span class="visit-label">Jam buka</span>
+            <p>Setiap hari<br><strong>09.00–22.00 WIB</strong></p>
+          </div>
+          <div class="visit-board-row">
+            <span class="visit-label">Suasana</span>
+            <p>Untuk belajar, kerja,<br>dan diskusi panjang.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2025 Kopi Nusa.</p>
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-word">Kopi Nusa</span>
+        </a>
+        <p>Kedai kopi lokal Pekalongan. Diseduh setiap hari, untuk siapa saja yang mau singgah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <p class="footer-heading">Jelajahi</p>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="footer-visit">
+        <p class="footer-heading">Mampir</p>
+        <address>Jl. Angkatan No. 66, Pekalongan<br>Setiap hari, 09.00–22.00 WIB</address>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <p>&copy; 2025 Kopi Nusa.</p>
+      <p>Diseduh di Pekalongan.</p>
+    </div>
   </footer>
 
   <div id="notifikasi" class="notifikasi" role="status" aria-live="polite"></div>

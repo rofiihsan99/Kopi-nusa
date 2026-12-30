@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Galeri Kopi Nusa: dokumentasi sajian americano, kopi duren, dan kopi matcha lengkap dengan ukuran dan harga." />
-  <title>Galeri Kopi Nusa Website UMKM</title>
+  <title>Galeri — Kopi Nusa Pekalongan</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/app.js" defer></script>
@@ -14,7 +14,7 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
-      <div class="live-clock-widget" aria-label="Waktu operasional real-time">
+      <div class="live-clock-widget" role="group" aria-label="Waktu operasional real-time">
         <time id="live-clock-text" class="clock-text">Memuat waktu...</time>
         <label for="timezone-select" class="sr-only">Pilih Zona Waktu</label>
         <select id="timezone-select" class="timezone-select" aria-label="Pilih zona waktu Indonesia">
@@ -23,7 +23,10 @@
           <option value="Asia/Jayapura" data-label="WIT">WIT</option>
         </select>
       </div>
-      <a class="brand" href="index.html">Kopi Nusa</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-word">Kopi Nusa</span>
+      </a>
       <button type="button" id="toggle-tema" class="theme-icon-btn" aria-label="Aktifkan mode gelap" title="Ubah tema">🌙</button>
       <ul>
         <li><a href="index.html">Beranda</a></li>
@@ -35,44 +38,91 @@
     </nav>
   </header>
 
-  <main id="konten" class="page">
-    <section class="hero" aria-labelledby="galeri-title">
-      <div class="hero-content">
-        <p class="eyebrow">Media Usaha</p>
-        <h1 id="galeri-title">Galeri Kopi Nusa</h1>
-        <p>Dokumentasi singkat sajian terbaru Kopi Nusa, lengkap dengan ukuran dan harganya.</p>
+  <main id="konten" class="page page-gallery">
+    <section class="page-hero gallery-hero" aria-labelledby="galeri-title">
+      <div class="shell gallery-hero-grid">
+        <div class="page-hero-copy">
+          <h1 id="galeri-title">Tiga gelas, <span>tiga suasana.</span></h1>
+          <p>Dokumentasi singkat sajian terbaru Kopi Nusa, lengkap dengan ukuran dan harganya. Foto apa adanya, tanpa hiasan berlebih.</p>
+        </div>
+        <p class="gallery-hero-note" aria-hidden="true">Americano · Kopi Duren · Matcha<br>Pekalongan, 2025</p>
       </div>
     </section>
 
-    <section aria-labelledby="media-title">
-      <h2 id="media-title">Media Usaha</h2>
+    <section class="shell gallery-section" aria-labelledby="media-title">
+      <h2 id="media-title" class="gallery-heading">Di balik meja.</h2>
       <div class="gallery-grid">
-        <figure class="media-card">
-          <img src="assets/images/americano.jpeg" alt="Segelas americano panas bercrema keemasan di atas meja kayu, ditemani biji kopi dan sendok" width="736" height="1104" loading="lazy" />
-          <figcaption>Americano Kopi Nusa diseduh dari biji pilihan Nusantara dan disajikan dalam cup 200 ml seharga Rp 18.000.</figcaption>
+        <figure class="media-card media-card-a">
+          <div class="media-frame">
+            <img src="assets/images/americano.jpeg" alt="Segelas americano panas bercrema keemasan di atas meja kayu, ditemani biji kopi dan sendok" width="736" height="1104" loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="media-name">Americano Kopi Nusa</span>
+            <span class="media-detail">Cup 200 ml · Rp 18.000 — diseduh dari biji pilihan Nusantara.</span>
+          </figcaption>
         </figure>
 
-        <figure class="media-card">
-          <img src="assets/images/kopi-duren.jpeg" alt="Kopi duren dingin dalam gelas kaca berlapis susu, kopi, dan serat durian di dasar gelas, berlatar buah durian" width="236" height="354" loading="lazy" />
-          <figcaption>Kopi Duren Spesial memadukan espresso, susu segar, dan durian asli; tersedia dalam botol 250 ml seharga Rp 25.000.</figcaption>
+        <figure class="media-card media-card-b">
+          <div class="media-frame">
+            <img src="assets/images/kopi-duren.jpeg" alt="Kopi duren dingin dalam gelas kaca berlapis susu, kopi, dan serat durian di dasar gelas, berlatar buah durian" width="236" height="354" loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="media-name">Kopi Duren Spesial</span>
+            <span class="media-detail">Botol 250 ml · Rp 25.000 — espresso, susu segar, dan durian asli.</span>
+          </figcaption>
         </figure>
 
-        <figure class="media-card">
-          <img src="assets/images/kopi-matcha.jpeg" alt="Kopi matcha dingin berlapis matcha hijau, espresso, dan susu di dalam gelas kaca, ditemani biji kopi di atas meja kayu" width="736" height="981" loading="lazy" />
-          <figcaption>Kopi Matcha Nusantara menyatukan matcha premium dan espresso dalam cup 250 ml seharga Rp 23.000, pilihan segar bagi pencinta rasa ringan.</figcaption>
+        <figure class="media-card media-card-c">
+          <div class="media-frame">
+            <img src="assets/images/kopi-matcha.jpeg" alt="Kopi matcha dingin berlapis matcha hijau, espresso, dan susu di dalam gelas kaca, ditemani biji kopi di atas meja kayu" width="736" height="981" loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="media-name">Kopi Matcha Nusantara</span>
+            <span class="media-detail">Cup 250 ml · Rp 23.000 — matcha premium berpadu espresso.</span>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section aria-labelledby="audio-title" class="audio-card">
-      <h2 id="audio-title">Sapaan Sambutan Resmi Kopi Nusa</h2>
-      <p id="audio-note">Rekaman ini adalah sapaan sambutan resmi untuk pengunjung Kopi Nusa. Isinya mencakup ucapan selamat datang, informasi jam buka kedai pukul 09.00-22.00 WIB, dan ajakan menikmati kopi Nusantara. Ringkasan teks ini disediakan agar informasi tetap dapat dipahami tanpa harus memutar audio. Audio hanya berbunyi setelah Anda menekan tombol putar.</p>
-      <audio controls aria-describedby="audio-note" src="assets/audio/sapaan-kedai.mp3">Browser Anda tidak mendukung pemutar audio.</audio>
+    <section aria-labelledby="audio-title" class="audio-card shell">
+      <div class="audio-copy">
+        <h2 id="audio-title">Sapaan sambutan resmi Kopi Nusa</h2>
+        <p id="audio-note">Rekaman ini adalah sapaan sambutan resmi untuk pengunjung Kopi Nusa. Isinya mencakup ucapan selamat datang, informasi jam buka kedai pukul 09.00-22.00 WIB, dan ajakan menikmati kopi Nusantara. Ringkasan teks ini disediakan agar informasi tetap dapat dipahami tanpa harus memutar audio. Audio hanya berbunyi setelah Anda menekan tombol putar.</p>
+      </div>
+      <div class="audio-player">
+        <audio controls aria-describedby="audio-note" src="assets/audio/sapaan-kedai.mp3">Browser Anda tidak mendukung pemutar audio.</audio>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2025 Kopi Nusa.</p>
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-word">Kopi Nusa</span>
+        </a>
+        <p>Kedai kopi lokal Pekalongan. Diseduh setiap hari, untuk siapa saja yang mau singgah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <p class="footer-heading">Jelajahi</p>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="footer-visit">
+        <p class="footer-heading">Mampir</p>
+        <address>Jl. Angkatan No. 66, Pekalongan<br>Setiap hari, 09.00–22.00 WIB</address>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <p>&copy; 2025 Kopi Nusa.</p>
+      <p>Diseduh di Pekalongan.</p>
+    </div>
   </footer>
 
   <script src="js/script.js"></script>

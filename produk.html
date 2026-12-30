@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Katalog produk Kopi Nusa: kopi, bundling, dan aksesori dengan harga, stok, serta filter kategori. Pesan lewat kontak atau WhatsApp." />
-  <title>Produk Kopi Nusa Website UMKM</title>
+  <title>Produk — Kopi Nusa Pekalongan</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
@@ -16,7 +16,7 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
-      <div class="live-clock-widget" aria-label="Waktu operasional real-time">
+      <div class="live-clock-widget" role="group" aria-label="Waktu operasional real-time">
         <time id="live-clock-text" class="clock-text">Memuat waktu...</time>
         <label for="timezone-select" class="sr-only">Pilih Zona Waktu</label>
         <select id="timezone-select" class="timezone-select" aria-label="Pilih zona waktu Indonesia">
@@ -25,7 +25,10 @@
           <option value="Asia/Jayapura" data-label="WIT">WIT</option>
         </select>
       </div>
-      <a class="brand" href="index.html">Kopi Nusa</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-word">Kopi Nusa</span>
+      </a>
       <button type="button" id="toggle-tema" class="theme-icon-btn" aria-label="Aktifkan mode gelap" title="Ubah tema">🌙</button>
       <ul>
         <li><a href="index.html">Beranda</a></li>
@@ -37,17 +40,18 @@
     </nav>
   </header>
 
-  <main id="konten" class="page container py-4 py-md-5">
-    <section class="catalog-intro row align-items-center g-4 mb-5" aria-labelledby="produk-title">
-      <div class="col-md-7">
-        <h1 id="produk-title">Produk Kopi Nusa</h1>
-        <p class="catalog-lead">Biji kopi Nusantara pilihan untuk kebutuhan harian: stok rumah, bekal kantor, sampai paket coba untuk pelanggan baru. Pilih dari katalog, lalu sampaikan pesanan lewat halaman kontak atau WhatsApp.</p>
-        <div class="catalog-facts">
-          <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Jl. Angkatan No. 66, Pekalongan</span>
-          <span><i class="bi bi-clock" aria-hidden="true"></i> Buka setiap hari, 09.00–22.00 WIB</span>
+  <main id="konten" class="page page-produk">
+    <section class="catalog-hero" aria-labelledby="produk-title">
+      <div class="shell catalog-hero-grid">
+        <div class="catalog-hero-copy">
+          <h1 id="produk-title">Pilih kopinya, <span>kami siapkan.</span></h1>
+          <p class="catalog-lead">Dari stok rumah sampai bekal kantor: pilih menu atau paket yang paling pas, lalu sampaikan pesanan lewat halaman kontak atau WhatsApp. Tidak perlu bikin akun.</p>
+          <div class="catalog-facts">
+            <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Jl. Angkatan No. 66, Pekalongan</span>
+            <span><i class="bi bi-clock" aria-hidden="true"></i> Buka setiap hari, 09.00–22.00 WIB</span>
+          </div>
         </div>
-      </div>
-      <div class="col-md-5">
+
         <div class="order-panel">
           <h2 class="order-panel-title">Dari pilihan ke cangkir</h2>
           <ol class="order-steps">
@@ -69,102 +73,88 @@
       </div>
     </section>
 
-    <section class="category-guide row g-4" aria-labelledby="kategori-title">
-      <div class="col-lg-3">
-        <h2 id="kategori-title" class="category-guide-title">Kategori Produk</h2>
+    <section class="shell category-guide" aria-labelledby="kategori-title">
+      <div class="category-guide-head">
+        <h2 id="kategori-title" class="category-guide-title">Kategori produk</h2>
         <p class="category-guide-note">Mulai dari kebutuhan harian sampai stok kantor mingguan.</p>
       </div>
-      <div class="col-lg-9">
-        <dl class="category-list">
-          <div class="category-item">
-            <dt>Paket seduh rumahan</dt>
-            <dd>Stok kopi harian keluarga, lengkap dengan alat seduh dasar.</dd>
-          </div>
-          <div class="category-item">
-            <dt>Paket kantor mingguan</dt>
-            <dd>Porsi lebih besar untuk rapat, tamu, dan kerja bersama.</dd>
-          </div>
-          <div class="category-item">
-            <dt>Paket tester</dt>
-            <dd>Beberapa varian dalam porsi kecil untuk pelanggan baru.</dd>
-          </div>
-        </dl>
-      </div>
+      <dl class="category-list">
+        <div class="category-item">
+          <dt>Paket seduh rumahan</dt>
+          <dd>Stok kopi harian keluarga, lengkap dengan alat seduh dasar.</dd>
+        </div>
+        <div class="category-item">
+          <dt>Paket kantor mingguan</dt>
+          <dd>Porsi lebih besar untuk rapat, tamu, dan kerja bersama.</dd>
+        </div>
+        <div class="category-item">
+          <dt>Paket tester</dt>
+          <dd>Beberapa varian dalam porsi kecil untuk pelanggan baru.</dd>
+        </div>
+      </dl>
     </section>
 
-    <section aria-labelledby="produk-pilihan-title">
-      <div class="section-header">
-        <h2 id="produk-pilihan-title">Produk Pilihan</h2>
-        <p>Menu yang paling sering dipesan di kedai. Porsi dan karakter rasanya kami tulis apa adanya.</p>
+    <section class="shell featured-picks" aria-labelledby="produk-pilihan-title">
+      <div class="section-intro section-intro-split">
+        <h2 id="produk-pilihan-title">Tiga gelas yang paling sering dicari.</h2>
+        <p>Menu yang jadi langganan di kedai. Porsi dan karakter rasanya kami tulis apa adanya.</p>
       </div>
-      <div class="row g-4">
-        <article class="col-md-6 col-lg-4">
-          <div class="card product-card h-100">
-            <div class="card-body d-flex flex-column gap-2">
-              <div class="product-card-top">
-                <span class="badge kopi-badge">Terlaris</span>
-                <span class="product-serve">Cup 200 ml</span>
-              </div>
-              <h3 class="card-title">Americano</h3>
-              <p class="card-text">Espresso murni dengan air panas, menghasilkan rasa tegas dan crema keemasan.</p>
-              <p class="price">Rp 18.000</p>
-              <div class="product-actions mt-auto">
-                <a class="btn btn-kopi" href="kontak.html" aria-label="Tanya produk Americano">Tanya produk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-                <a class="product-link" href="#harga-title">Lihat daftar harga</a>
-              </div>
+
+      <div class="picks-grid">
+        <article class="pick-tile pick-tile-lead">
+          <img src="assets/images/americano.jpeg" alt="Segelas americano panas bercrema keemasan di atas meja kayu, ditemani biji kopi dan sendok" width="736" height="1104" loading="lazy" />
+          <div class="pick-content">
+            <span class="pick-tag">Terlaris</span>
+            <h3>Americano</h3>
+            <p>Espresso murni dengan air panas, menghasilkan rasa tegas dan crema keemasan.</p>
+            <div class="pick-bottom">
+              <span class="price">Rp 18.000</span>
+              <a class="btn-pick" href="kontak.html" aria-label="Tanya produk Americano">Tanya produk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
 
-        <article class="col-md-6 col-lg-4">
-          <div class="card product-card h-100">
-            <div class="card-body d-flex flex-column gap-2">
-              <div class="product-card-top">
-                <span class="badge kopi-badge">Favorit</span>
-                <span class="product-serve">Botol 250 ml</span>
-              </div>
-              <h3 class="card-title">Kopi Duren Spesial</h3>
-              <p class="card-text">Espresso, susu segar, dan daging durian asli yang lembut dalam satu sajian.</p>
-              <p class="price">Rp 25.000</p>
-              <div class="product-actions mt-auto">
-                <a class="btn btn-kopi" href="kontak.html" aria-label="Tanya produk Kopi Duren Spesial">Tanya produk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-                <a class="product-link" href="#harga-title">Lihat daftar harga</a>
-              </div>
+        <article class="pick-tile">
+          <img src="assets/images/kopi-duren.jpeg" alt="Kopi duren dingin dalam gelas kaca berlapis susu, kopi, dan serat durian di dasar gelas, berlatar buah durian" width="236" height="354" loading="lazy" />
+          <div class="pick-content">
+            <span class="pick-tag">Favorit</span>
+            <h3>Kopi Duren Spesial</h3>
+            <p>Espresso, susu segar, dan daging durian asli yang lembut dalam satu sajian.</p>
+            <div class="pick-bottom">
+              <span class="price">Rp 25.000</span>
+              <a class="btn-pick" href="kontak.html" aria-label="Tanya produk Kopi Duren Spesial">Tanya produk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
 
-        <article class="col-md-6 col-lg-4">
-          <div class="card product-card h-100">
-            <div class="card-body d-flex flex-column gap-2">
-              <div class="product-card-top">
-                <span class="badge kopi-badge">Spesial</span>
-                <span class="product-serve">Cup 250 ml</span>
-              </div>
-              <h3 class="card-title">Kopi Matcha Nusantara</h3>
-              <p class="card-text">Matcha premium berpadu espresso dan susu segar, disajikan dingin dengan rasa seimbang.</p>
-              <p class="price">Rp 23.000</p>
-              <div class="product-actions mt-auto">
-                <a class="btn btn-kopi" href="kontak.html" aria-label="Tanya produk Kopi Matcha Nusantara">Tanya produk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-                <a class="product-link" href="#harga-title">Lihat daftar harga</a>
-              </div>
+        <article class="pick-tile">
+          <img src="assets/images/kopi-matcha.jpeg" alt="Kopi matcha dingin berlapis matcha hijau, espresso, dan susu di dalam gelas kaca, ditemani biji kopi di atas meja kayu" width="736" height="981" loading="lazy" />
+          <div class="pick-content">
+            <span class="pick-tag">Spesial</span>
+            <h3>Kopi Matcha Nusantara</h3>
+            <p>Matcha premium berpadu espresso dan susu segar, disajikan dingin dengan rasa seimbang.</p>
+            <div class="pick-bottom">
+              <span class="price">Rp 23.000</span>
+              <a class="btn-pick" href="kontak.html" aria-label="Tanya produk Kopi Matcha Nusantara">Tanya produk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section aria-labelledby="produk-dinamis-title">
-      <div class="section-header">
-        <h2 id="produk-dinamis-title">Katalog Produk</h2>
+    <section class="shell catalog-section" aria-labelledby="produk-dinamis-title">
+      <div class="section-intro section-intro-split">
+        <h2 id="produk-dinamis-title">Katalog lengkap.</h2>
         <p>Stok, harga, dan kategori mengikuti data katalog toko. Gunakan filter untuk mempersempit pilihan.</p>
       </div>
+
       <div class="catalog-meta">
         <p id="produk-ringkasan">Data produk akan dimuat dari data/products.json.</p>
         <p id="produk-unggulan">Produk unggulan akan ditentukan dari data JSON.</p>
         <p id="ringkasan-kategori" class="category-summary">Ringkasan kategori akan dimuat dari data JSON.</p>
       </div>
       <p id="catalog-status" class="catalog-status" aria-live="polite">Menyiapkan katalog produk...</p>
+
       <div class="catalog-controls">
         <div class="filter-group">
           <span class="filter-label" id="filter-kategori-label">Kategori</span>
@@ -184,13 +174,15 @@
             <button type="button" class="btn filter-button" data-stock-filter="Habis" aria-pressed="false">Habis</button>
           </div>
         </div>
+        <button type="button" id="reset-filter" class="btn filter-reset">Reset filter</button>
       </div>
+
       <div id="produk-dinamis" class="js-product-grid row g-4" aria-live="polite"></div>
     </section>
 
-    <section aria-labelledby="harga-title">
-      <div class="section-header">
-        <h2 id="harga-title">Daftar Harga</h2>
+    <section class="shell price-section" aria-labelledby="harga-title">
+      <div class="section-intro section-intro-split">
+        <h2 id="harga-title">Daftar harga.</h2>
         <p>Harga di bawah ini berlaku untuk pembelian satuan di kedai Kopi Nusa.</p>
       </div>
       <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
@@ -245,38 +237,38 @@
       <p class="table-note">Ingin melihat suasana kedai dan proses penyeduhan? Kunjungi <a href="galeri.html">galeri Kopi Nusa</a>.</p>
     </section>
 
-    <section class="my-5" aria-labelledby="faq-title">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <h2 id="faq-title" class="h3 mb-3">FAQ Pemesanan &amp; Produk</h2>
-          <p class="faq-lead">Hal yang paling sering ditanyakan sebelum memesan. Jika belum terjawab, tim Kopi Nusa siap membantu.</p>
-          <p class="mb-0"><a class="product-link" href="kontak.html">Hubungi Kopi Nusa <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+    <section class="shell faq-section" aria-labelledby="faq-title">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <h2 id="faq-title">Sebelum memesan.</h2>
+          <p class="faq-lead">Hal yang paling sering ditanyakan sebelum memesan. Kalau belum terjawab, tim Kopi Nusa siap membantu.</p>
+          <p><a class="text-link" href="kontak.html">Hubungi Kopi Nusa
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a></p>
         </div>
-        <div class="col-lg-8">
-          <div class="accordion" id="faqProduk">
-            <div class="accordion-item">
-              <h3 class="accordion-header" id="faq-satu-heading">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-satu" aria-expanded="true" aria-controls="faq-satu">Bagaimana cara memesan produk Kopi Nusa?</button>
-              </h3>
-              <div id="faq-satu" class="accordion-collapse collapse show" aria-labelledby="faq-satu-heading" data-bs-parent="#faqProduk">
-                <div class="accordion-body">Pilih produk atau paket di halaman ini, lalu sampaikan pesanan melalui halaman <a href="kontak.html">Kontak</a> atau WhatsApp. Sertakan nama produk, jumlah, dan pilihan gilingan bila membeli biji kopi. Pesanan mulai disiapkan setelah konfirmasi.</div>
-              </div>
+        <div class="accordion" id="faqProduk">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faq-satu-heading">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-satu" aria-expanded="true" aria-controls="faq-satu">Bagaimana cara memesan produk Kopi Nusa?</button>
+            </h3>
+            <div id="faq-satu" class="accordion-collapse collapse show" aria-labelledby="faq-satu-heading" data-bs-parent="#faqProduk">
+              <div class="accordion-body">Pilih produk atau paket di halaman ini, lalu sampaikan pesanan melalui halaman <a href="kontak.html">Kontak</a> atau WhatsApp. Sertakan nama produk, jumlah, dan pilihan gilingan bila membeli biji kopi. Pesanan mulai disiapkan setelah konfirmasi.</div>
             </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header" id="faq-dua-heading">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-dua" aria-expanded="false" aria-controls="faq-dua">Apakah pesanan bisa dikirim ke luar kota?</button>
-              </h3>
-              <div id="faq-dua" class="accordion-collapse collapse" aria-labelledby="faq-dua-heading" data-bs-parent="#faqProduk">
-                <div class="accordion-body">Bisa. Biji kopi dan paket bundling dapat dikirim ke luar kota dengan kemasan tertutup. Ongkos kirim menyesuaikan tujuan dan berat paket; konfirmasikan alamat serta ketersediaan stok sebelum pembayaran.</div>
-              </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faq-dua-heading">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-dua" aria-expanded="false" aria-controls="faq-dua">Apakah pesanan bisa dikirim ke luar kota?</button>
+            </h3>
+            <div id="faq-dua" class="accordion-collapse collapse" aria-labelledby="faq-dua-heading" data-bs-parent="#faqProduk">
+              <div class="accordion-body">Bisa. Biji kopi dan paket bundling dapat dikirim ke luar kota dengan kemasan tertutup. Ongkos kirim menyesuaikan tujuan dan berat paket; konfirmasikan alamat serta ketersediaan stok sebelum pembayaran.</div>
             </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header" id="faq-tiga-heading">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-tiga" aria-expanded="false" aria-controls="faq-tiga">Bisa pilih gilingan biji kopi?</button>
-              </h3>
-              <div id="faq-tiga" class="accordion-collapse collapse" aria-labelledby="faq-tiga-heading" data-bs-parent="#faqProduk">
-                <div class="accordion-body">Bisa. Biji kopi tersedia dalam bentuk whole bean, gilingan halus untuk tubruk, sedang untuk V60, dan kasar untuk French press. Sebutkan pilihan Anda saat memesan; penggilingan dilakukan setelah pesanan dikonfirmasi.</div>
-              </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faq-tiga-heading">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-tiga" aria-expanded="false" aria-controls="faq-tiga">Bisa pilih gilingan biji kopi?</button>
+            </h3>
+            <div id="faq-tiga" class="accordion-collapse collapse" aria-labelledby="faq-tiga-heading" data-bs-parent="#faqProduk">
+              <div class="accordion-body">Bisa. Biji kopi tersedia dalam bentuk whole bean, gilingan halus untuk tubruk, sedang untuk V60, dan kasar untuk French press. Sebutkan pilihan Anda saat memesan; penggilingan dilakukan setelah pesanan dikonfirmasi.</div>
             </div>
           </div>
         </div>
@@ -285,7 +277,33 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2025 Kopi Nusa.</p>
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-word">Kopi Nusa</span>
+        </a>
+        <p>Kedai kopi lokal Pekalongan. Diseduh setiap hari, untuk siapa saja yang mau singgah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <p class="footer-heading">Jelajahi</p>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="footer-visit">
+        <p class="footer-heading">Mampir</p>
+        <address>Jl. Angkatan No. 66, Pekalongan<br>Setiap hari, 09.00–22.00 WIB</address>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <p>&copy; 2025 Kopi Nusa.</p>
+      <p>Diseduh di Pekalongan.</p>
+    </div>
   </footer>
 
   <script src="js/script.js"></script>

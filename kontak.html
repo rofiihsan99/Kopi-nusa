@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Hubungi Kopi Nusa untuk pertanyaan, pesanan, atau kemitraan. Kirim pesan lewat formulir kontak dan berlangganan newsletter." />
-  <title>Kontak Kopi Nusa Website UMKM</title>
+  <title>Kontak — Kopi Nusa Pekalongan</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/app.js" defer></script>
@@ -14,7 +14,7 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Navigasi utama">
-      <div class="live-clock-widget" aria-label="Waktu operasional real-time">
+      <div class="live-clock-widget" role="group" aria-label="Waktu operasional real-time">
         <time id="live-clock-text" class="clock-text">Memuat waktu...</time>
         <label for="timezone-select" class="sr-only">Pilih Zona Waktu</label>
         <select id="timezone-select" class="timezone-select" aria-label="Pilih zona waktu Indonesia">
@@ -23,7 +23,10 @@
           <option value="Asia/Jayapura" data-label="WIT">WIT</option>
         </select>
       </div>
-      <a class="brand" href="index.html">Kopi Nusa</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-word">Kopi Nusa</span>
+      </a>
       <button type="button" id="toggle-tema" class="theme-icon-btn" aria-label="Aktifkan mode gelap" title="Ubah tema">🌙</button>
       <ul>
         <li><a href="index.html">Beranda</a></li>
@@ -35,115 +38,169 @@
     </nav>
   </header>
 
-  <main id="konten" class="page">
-    <section class="hero" aria-labelledby="kontak-title">
-      <div class="hero-content">
-        <p class="eyebrow">Hubungi Kami</p>
-        <h1 id="kontak-title">Kontak Kopi Nusa</h1>
-        <p>Sampaikan pertanyaan, kebutuhan pesanan, atau rencana kerja sama Anda. Tim Kopi Nusa akan membalas melalui email atau WhatsApp pada jam operasional kedai.</p>
+  <main id="konten" class="page page-contact">
+    <section class="contact-hero" aria-labelledby="kontak-title">
+      <div class="shell contact-layout">
+        <div class="contact-aside">
+          <h1 id="kontak-title">Ngobrol dulu, <span>baru pesan.</span></h1>
+          <p>Sampaikan pertanyaan, kebutuhan pesanan, atau rencana kerja sama. Tim Kopi Nusa membalas melalui email atau WhatsApp pada jam operasional kedai.</p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Alamat</dt>
+              <dd>Jl. Angkatan No. 66, Pekalongan, Jawa Tengah</dd>
+            </div>
+            <div>
+              <dt>Jam buka</dt>
+              <dd>Setiap hari, 09.00–22.00 WIB</dd>
+            </div>
+            <div>
+              <dt>Balasan</dt>
+              <dd>Email atau WhatsApp pada jam operasional</dd>
+            </div>
+          </dl>
+
+          <a class="btn-whatsapp-solid" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            Chat WhatsApp
+          </a>
+        </div>
+
+        <section class="contact-card" aria-labelledby="form-title">
+          <h2 id="form-title">Ceritakan kebutuhanmu.</h2>
+          <p class="contact-intro">Isi data berikut agar tim Kopi Nusa dapat menindaklanjuti pesan Anda dengan tepat.</p>
+
+          <form id="form-kontak" action="#" method="post" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="nama">Nama Lengkap</label>
+                <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" aria-describedby="nama-error" />
+                <p id="nama-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Alamat Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+                <p id="email-error" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="telepon">Nomor WhatsApp / Telepon</label>
+              <input id="telepon" name="telepon" type="tel" autocomplete="tel" inputmode="numeric" placeholder="Contoh: 081234567890" pattern="08[0-9]{8,11}" required aria-describedby="telepon-error" />
+              <p id="telepon-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="preference-fieldset">
+              <legend>Preferensi Pelanggan Lokal</legend>
+              <p class="preference-note">Simpan pilihan paket dan topik Anda agar otomatis terisi kembali saat mengunjungi situs Kopi Nusa.</p>
+
+              <div class="preference-grid">
+                <div class="field">
+                  <label for="paket">Pilihan Paket</label>
+                  <select id="paket" name="paket" required aria-describedby="paket-error">
+                    <option value="">Pilih paket</option>
+                    <option value="rumahan">Paket rumahan</option>
+                    <option value="kantor">Paket kantor</option>
+                    <option value="reseller">Paket reseller</option>
+                  </select>
+                  <p id="paket-error" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <fieldset class="topik-fieldset" aria-describedby="topik-error">
+                  <legend>Topik Pertanyaan</legend>
+                  <div class="radio-group">
+                    <label class="radio-option"><input type="radio" name="topik" value="pemesanan" required /> Pemesanan</label>
+                    <label class="radio-option"><input type="radio" name="topik" value="kemitraan" /> Kemitraan</label>
+                    <label class="radio-option"><input type="radio" name="topik" value="konsultasi" /> Konsultasi</label>
+                  </div>
+                </fieldset>
+              </div>
+              <p id="topik-error" class="field-error" aria-live="polite"></p>
+
+              <div class="preference-actions">
+                <button type="button" id="simpan-preferensi" class="btn-preferensi-simpan">Simpan Preferensi</button>
+                <button type="button" id="hapus-preferensi" class="btn-preferensi-hapus">Hapus Preferensi</button>
+              </div>
+              <p id="preferensi-status" class="preference-status" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="pesan">Pesan / Pertanyaan</label>
+              <textarea id="pesan" name="pesan" rows="5" required minlength="20" aria-describedby="pesan-error"></textarea>
+              <p id="pesan-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field field-checkbox">
+              <label class="checkbox-option" for="setuju">
+                <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" />
+                <span>Saya setuju data yang saya kirim digunakan untuk menindaklanjuti pesan ini.</span>
+              </label>
+              <p id="setuju-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn-submit-full">Kirim Pesan</button>
+          </form>
+
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+
+          <div id="preview-wrapper" class="preview-wrapper" hidden>
+            <h3>Ringkasan Pesan Terkirim</h3>
+            <pre id="preview-form" class="preview-box"></pre>
+          </div>
+        </section>
       </div>
     </section>
 
-    <section class="contact-card" aria-labelledby="form-title">
-      <p class="eyebrow">Formulir Kontak</p>
-      <h2 id="form-title">Hubungi Kopi Nusa</h2>
-      <p class="contact-intro">Isi data berikut agar tim Kopi Nusa dapat menindaklanjuti pesan Anda dengan tepat.</p>
-
-      <form id="form-kontak" action="#" method="post" novalidate>
-        <div class="field">
-          <label for="nama">Nama Lengkap</label>
-          <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" aria-describedby="nama-error" />
-          <p id="nama-error" class="field-error" aria-live="polite"></p>
+    <section class="newsletter-band" aria-labelledby="newsletter-title">
+      <div class="shell newsletter-strip">
+        <div class="newsletter-copy">
+          <h2 id="newsletter-title">Kabar dari kedai, sesekali saja.</h2>
+          <p>Info menu baru dan promo, langsung ke email Anda. Tanpa spam.</p>
         </div>
 
-        <div class="field">
-          <label for="email">Alamat Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
-          <p id="email-error" class="field-error" aria-live="polite"></p>
-        </div>
-
-        <div class="field">
-          <label for="telepon">Nomor WhatsApp / Telepon</label>
-          <input id="telepon" name="telepon" type="tel" autocomplete="tel" inputmode="numeric" placeholder="Contoh: 081234567890" pattern="08[0-9]{8,11}" required aria-describedby="telepon-error" />
-          <p id="telepon-error" class="field-error" aria-live="polite"></p>
-        </div>
-
-        <fieldset class="preference-fieldset">
-          <legend>Preferensi Pelanggan Lokal</legend>
-          <p class="preference-note">Simpan pilihan paket dan topik Anda agar otomatis terisi kembali saat mengunjungi situs Kopi Nusa.</p>
-
-          <div class="field">
-            <label for="paket">Pilihan Paket</label>
-            <select id="paket" name="paket" required aria-describedby="paket-error">
-              <option value="">Pilih paket</option>
-              <option value="rumahan">Paket rumahan</option>
-              <option value="kantor">Paket kantor</option>
-              <option value="reseller">Paket reseller</option>
-            </select>
-            <p id="paket-error" class="field-error" aria-live="polite"></p>
+        <form id="form-newsletter" class="newsletter-form" novalidate>
+          <div class="newsletter-row">
+            <label class="sr-only" for="newsletter-email">Email newsletter</label>
+            <input id="newsletter-email" name="newsletterEmail" type="email" autocomplete="email" placeholder="email@contoh.com" required aria-describedby="newsletter-error" />
+            <button type="submit" class="btn-newsletter">Berlangganan</button>
+            <button type="button" id="hapus-newsletter" class="btn-newsletter-hapus">Hapus</button>
           </div>
-
-          <fieldset class="topik-fieldset" aria-describedby="topik-error">
-            <legend>Topik Pertanyaan</legend>
-            <label class="radio-option"><input type="radio" name="topik" value="pemesanan" required /> Pemesanan</label>
-            <label class="radio-option"><input type="radio" name="topik" value="kemitraan" /> Kemitraan</label>
-            <label class="radio-option"><input type="radio" name="topik" value="konsultasi" /> Konsultasi</label>
-          </fieldset>
-          <p id="topik-error" class="field-error" aria-live="polite"></p>
-
-          <div class="preference-actions">
-            <button type="button" id="simpan-preferensi" class="btn-preferensi-simpan">Simpan Preferensi</button>
-            <button type="button" id="hapus-preferensi" class="btn-preferensi-hapus">Hapus Preferensi</button>
-          </div>
-          <p id="preferensi-status" class="preference-status" aria-live="polite"></p>
-        </fieldset>
-
-        <div class="field">
-          <label for="pesan">Pesan / Pertanyaan</label>
-          <textarea id="pesan" name="pesan" rows="5" required minlength="20" aria-describedby="pesan-error"></textarea>
-          <p id="pesan-error" class="field-error" aria-live="polite"></p>
-        </div>
-
-        <div class="field field-checkbox">
-          <label class="checkbox-option" for="setuju">
-            <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" />
-            <span>Saya setuju data yang saya kirim digunakan untuk menindaklanjuti pesan ini.</span>
-          </label>
-          <p id="setuju-error" class="field-error" aria-live="polite"></p>
-        </div>
-
-        <button type="submit" class="btn-submit-full">Kirim Pesan</button>
-      </form>
-
-      <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
-
-      <div id="preview-wrapper" class="preview-wrapper" hidden>
-        <h3>Ringkasan Pesan Terkirim</h3>
-        <pre id="preview-form" class="preview-box"></pre>
+          <p id="newsletter-error" class="field-error" aria-live="polite"></p>
+          <p id="newsletter-status" class="form-feedback newsletter-status" aria-live="polite"></p>
+        </form>
       </div>
-    </section>
-
-    <section class="newsletter-strip" aria-labelledby="newsletter-title">
-      <div class="newsletter-copy">
-        <h2 id="newsletter-title">Newsletter Kopi Nusa</h2>
-        <p>Info menu baru dan promo, langsung ke email Anda.</p>
-      </div>
-
-      <form id="form-newsletter" class="newsletter-form" novalidate>
-        <div class="newsletter-row">
-          <label class="sr-only" for="newsletter-email">Email newsletter</label>
-          <input id="newsletter-email" name="newsletterEmail" type="email" autocomplete="email" placeholder="email@contoh.com" required aria-describedby="newsletter-error" />
-          <button type="submit" class="btn-newsletter">Berlangganan</button>
-          <button type="button" id="hapus-newsletter" class="btn-newsletter-hapus">Hapus</button>
-        </div>
-        <p id="newsletter-error" class="field-error" aria-live="polite"></p>
-        <p id="newsletter-status" class="form-feedback newsletter-status" aria-live="polite"></p>
-      </form>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2025 Kopi Nusa.</p>
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-word">Kopi Nusa</span>
+        </a>
+        <p>Kedai kopi lokal Pekalongan. Diseduh setiap hari, untuk siapa saja yang mau singgah.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <p class="footer-heading">Jelajahi</p>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="footer-visit">
+        <p class="footer-heading">Mampir</p>
+        <address>Jl. Angkatan No. 66, Pekalongan<br>Setiap hari, 09.00–22.00 WIB</address>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <p>&copy; 2025 Kopi Nusa.</p>
+      <p>Diseduh di Pekalongan.</p>
+    </div>
   </footer>
 
   <script src="js/form.js" defer></script>
