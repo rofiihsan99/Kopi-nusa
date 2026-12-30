@@ -3,7 +3,6 @@
 (() => {
   const newsletterForm = document.querySelector("#form-newsletter");
 
-  // Guard agar file aman bila dimuat di halaman lain.
   if (!newsletterForm) return;
 
   const emailInput = document.querySelector("#newsletter-email");
@@ -41,7 +40,6 @@
   function validasiEmail() {
     if (!emailInput) return false;
 
-    // Reset custom validity 
     emailInput.setCustomValidity("");
 
     const pesan = getPesanEmail();
@@ -56,7 +54,6 @@
     const sudahDitandai = emailInput.getAttribute("aria-invalid") === "true";
     const adaIsi = emailInput.value.trim() !== "";
 
-    // Tidak memindahkan fokus saat pengguna mengetik.
     if (sudahDitandai || adaIsi) {
       validasiEmail();
     }

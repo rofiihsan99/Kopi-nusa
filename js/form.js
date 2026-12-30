@@ -3,7 +3,6 @@
 (() => {
   const form = document.querySelector("#form-kontak");
 
-  // Guard agar file aman bila dimuat di halaman lain.
   if (!form) return;
 
   const preview = document.querySelector("#preview-form");
@@ -58,7 +57,6 @@
   function validasiField(field) {
     if (!field) return true;
 
-    // Selalu bersihkan custom validity sebelum mengecek ulang constraint.
     field.setCustomValidity("");
 
     const pesan = getFieldError(field);
@@ -89,7 +87,6 @@
       const adaIsi =
         field.type === "checkbox" ? field.checked : field.value.trim() !== "";
 
-      // Jangan memindahkan fokus, perbarui pesan saat user memperbaiki isi
       if (sudahDitandai || adaIsi) {
         validasiField(field);
       }

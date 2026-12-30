@@ -130,7 +130,6 @@ function tambahPesanan(card) {
   tampilkanNotifikasi(`${nama} ditambahkan ke pesanan.`);
 }
 
-// Klik pada tombol tambah di kartu menu (tautan di dalam kartu tidak menambah pesanan)
 if (productList) {
   productList.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
@@ -141,7 +140,6 @@ if (productList) {
   });
 }
 
-// Hapus satu item dari ringkasan
 if (daftarPesanan) {
   daftarPesanan.addEventListener("click", (event) => {
     const tombolHapus = event.target.closest(".remove-button");
@@ -154,7 +152,6 @@ if (daftarPesanan) {
   });
 }
 
-// Kosongkan seluruh pesanan
 if (tombolKosongkan) {
   tombolKosongkan.addEventListener("click", () => {
     pesanan.clear();
@@ -259,7 +256,7 @@ perbaruiTombolTema();
 
 if (tombolTema) {
   tombolTema.addEventListener("click", () => {
-    // Pasang atau lepas class dark-mode
+
     const gelap = document.body.classList.toggle("dark-mode");
     document.documentElement.classList.toggle("dark-mode", gelap);
     perbaruiTombolTema();
@@ -274,7 +271,6 @@ if (tombolTema) {
   });
 }
 
-// Jam real-time Indonesia dengan pilihan zona waktu WIB, WITA, atau WIT.
 const clockText = document.querySelector("#live-clock-text");
 const timezoneSelect = document.querySelector("#timezone-select");
 const LABEL_ZONA_WAKTU = {
@@ -331,7 +327,7 @@ function pilihZonaWaktuAwal() {
       timezoneSelect.value = zonaPerangkat;
     }
   } catch (error) {
-    // Biarkan pilihan default WIB jika zona perangkat tidak terbaca.
+
   }
 }
 
