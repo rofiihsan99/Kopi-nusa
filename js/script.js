@@ -26,6 +26,7 @@ const subtotalPesanan = document.querySelector("#subtotalPesanan");
 const totalPesanan = document.querySelector("#totalPesanan");
 const infoDiskon = document.querySelector("#infoDiskon");
 const tombolKosongkan = document.querySelector("#kosongkanPesanan");
+const keranjangKosong = document.querySelector("#keranjangKosong");
 const productList = document.querySelector(".product-list");
 
 const pesanan = new Map();
@@ -57,8 +58,11 @@ function renderRingkasan() {
   if (pesanan.size === 0) {
     ringkasanPesanan.hidden = true;
     infoDiskon.hidden = true;
+    if (keranjangKosong) keranjangKosong.hidden = false;
     return;
   }
+
+  if (keranjangKosong) keranjangKosong.hidden = true;
 
   const { baris, subtotal, diskon } = hitungRingkasan();
 
@@ -95,8 +99,28 @@ function renderRingkasan() {
 }
 
 function tambahPesanan(card) {
-  const nama = card.querySelector("h3").textContent.trim();
-  const harga = Number(card.querySelector(".price").textContent.replace(/\D/g, ""));
+  const judul = card.querySelector("h3");
+  const elemenHarga =
+    card.querySelector(".price-promo") || card.querySelector(".price");
+
+  if (!judul || !elemenHarga) return;
+
+  const nama = judul.textContent.trim();
+
+  if (
+    card.dataset.stock !== undefined &&
+    Number(card.dataset.stock) <= 0
+  ) {
+    tampilkanNotifikasi(`${nama} sedang habis.`);
+    return;
+  }
+
+  const harga = Number(elemenHarga.textContent.replace(/\D/g, ""));
+
+  if (!Number.isFinite(harga) || harga <= 0) {
+    tampilkanNotifikasi(`Harga ${nama} belum tersedia.`);
+    return;
+  }
 
   const item = pesanan.get(nama) ?? { harga, jumlah: 0 };
   item.jumlah += 1;
@@ -106,9 +130,12 @@ function tambahPesanan(card) {
   tampilkanNotifikasi(`${nama} ditambahkan ke pesanan.`);
 }
 
-// Klik pada kartu menu atau tombol "Tambah ke Pesanan"
+// Klik pada tombol tambah di kartu menu (tautan di dalam kartu tidak menambah pesanan)
 if (productList) {
   productList.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return;
+    if (event.target.closest("button:disabled")) return;
+
     const card = event.target.closest(".product-card");
     if (card) tambahPesanan(card);
   });
@@ -183,9 +210,19 @@ if (tombolWhatsApp) {
 const promoButton = document.querySelector("#promoButton");
 
 if (promoButton) {
+  promoButton.setAttribute("aria-pressed", "false");
+
   promoButton.addEventListener("click", () => {
     promoAktif = true;
-    promoButton.textContent = `Kode Promo: ${KODE_PROMO} (Diskon 20% semua menu!)`;
+    promoButton.classList.add("is-active");
+    promoButton.setAttribute("aria-pressed", "true");
+
+    const promoCopy = promoButton.querySelector(".promo-copy");
+    if (promoCopy) {
+      promoCopy.textContent = "Aktif · diskon 20% diterapkan";
+    } else {
+      promoButton.textContent = `Kode Promo: ${KODE_PROMO} (Diskon 20% semua menu!)`;
+    }
 
     renderRingkasan();
     tampilkanNotifikasi(`Promo aktif: ${KODE_PROMO} - diskon 20% untuk semua menu.`);
@@ -201,10 +238,10 @@ function perbaruiTombolTema() {
 
   const gelap = document.body.classList.contains("dark-mode");
 
-  // Ikon saja: matahari saat mode gelap aktif, bulan saat mode terang.
-  tombolTema.textContent = gelap ? "☀️" : "🌙";
+  tombolTema.setAttribute("aria-label", "Mode gelap");
+  tombolTema.setAttribute("aria-pressed", String(gelap));
   tombolTema.setAttribute(
-    "aria-label",
+    "title",
     gelap ? "Aktifkan mode terang" : "Aktifkan mode gelap"
   );
 }
@@ -212,6 +249,7 @@ function perbaruiTombolTema() {
 try {
   if (localStorage.getItem(KUNCI_TEMA) === "gelap") {
     document.body.classList.add("dark-mode");
+    document.documentElement.classList.add("dark-mode");
   }
 } catch (error) {
   console.log("Preferensi tema tidak dapat dibaca.");
@@ -223,6 +261,7 @@ if (tombolTema) {
   tombolTema.addEventListener("click", () => {
     // Pasang atau lepas class dark-mode
     const gelap = document.body.classList.toggle("dark-mode");
+    document.documentElement.classList.toggle("dark-mode", gelap);
     perbaruiTombolTema();
 
     try {
@@ -256,9 +295,9 @@ function perbaruiWaktuRealtime() {
   const sekarang = new Date();
 
   const formatter = new Intl.DateTimeFormat("id-ID", {
-    weekday: "long",
+    weekday: "short",
     day: "numeric",
-    month: "long",
+    month: "short",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",

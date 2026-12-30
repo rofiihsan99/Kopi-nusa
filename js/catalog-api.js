@@ -6,10 +6,38 @@ const catalogStatus = document.querySelector("#catalog-status");
 const produkGrid = document.querySelector("#produk-dinamis");
 const produkRingkasan = document.querySelector("#produk-ringkasan");
 const produkUnggulan = document.querySelector("#produk-unggulan");
+const produkUnggulanGrid = document.querySelector("#produk-unggulan-grid");
 const ringkasanKategori = document.querySelector("#ringkasan-kategori");
 const tombolFilter = document.querySelectorAll("[data-filter]");
 const tombolFilterStok = document.querySelectorAll("[data-stock-filter]");
 const tombolReset = document.querySelector("#reset-filter");
+
+const GAMBAR_PRODUK = {
+  "kopi-001": {
+    src: "assets/images/americano.jpeg",
+    alt: "Segelas americano panas bercrema keemasan di atas meja kayu, ditemani biji kopi dan sendok",
+    width: 736,
+    height: 1104,
+  },
+  "kopi-002": {
+    src: "assets/images/kopi-duren.jpeg",
+    alt: "Kopi Duren Spesial dingin berlapis susu, kopi, dan serat durian di dalam gelas kaca",
+    width: 236,
+    height: 354,
+  },
+  "kopi-003": {
+    src: "assets/images/kopi-matcha.jpeg",
+    alt: "Kopi Matcha Nusantara dingin berlapis matcha hijau, espresso, dan susu di dalam gelas kaca",
+    width: 736,
+    height: 981,
+  },
+  "bundling-001": {
+    src: "assets/arsip/etalase-kopi.svg",
+    alt: "Ilustrasi tiga kemasan kopi Kopi Nusa: Americano, Kopi Duren, dan Matcha",
+    width: 640,
+    height: 360,
+  },
+};
 
 const stateFilter = {
   kategori: "Semua",
@@ -146,6 +174,10 @@ function perbaruiRingkasan(items) {
 function createProductCard(produk) {
   const namaProduk = produk.name || "Produk tanpa nama";
   const kategori = produk.category || "Tanpa kategori";
+  const hargaNormal = Number(produk.price) || 0;
+  const hargaPromo = Number(produk.promoPrice);
+  const adaPromo =
+    Number.isFinite(hargaPromo) && hargaPromo > 0 && hargaPromo < hargaNormal;
 
   const kolom = document.createElement("div");
   kolom.classList.add("col-md-6", "col-lg-4");
@@ -153,6 +185,24 @@ function createProductCard(produk) {
   const card = document.createElement("article");
   card.classList.add("card", "product-card", "js-product-card", "h-100");
   card.dataset.productId = produk.id || "";
+  card.dataset.stock = String(Number(produk.stock) || 0);
+
+  const gambar = GAMBAR_PRODUK[produk.id];
+
+  if (gambar) {
+    const media = document.createElement("figure");
+    media.classList.add("product-card-media");
+
+    const img = document.createElement("img");
+    img.src = gambar.src;
+    img.alt = gambar.alt;
+    img.width = gambar.width;
+    img.height = gambar.height;
+    img.loading = "lazy";
+
+    media.append(img);
+    card.append(media);
+  }
 
   const body = document.createElement("div");
   body.classList.add("card-body", "d-flex", "flex-column", "gap-2");
@@ -170,6 +220,13 @@ function createProductCard(produk) {
     badgeUnggulan.classList.add("badge", "kopi-badge", "kopi-badge-emas");
     badgeUnggulan.textContent = "Unggulan";
     top.append(badgeUnggulan);
+  }
+
+  if (adaPromo) {
+    const badgePromo = document.createElement("span");
+    badgePromo.classList.add("badge", "kopi-badge", "kopi-badge-promo");
+    badgePromo.textContent = "Promo";
+    top.append(badgePromo);
   }
 
   const stok = statusStok(produk.stock);
@@ -199,11 +256,6 @@ function createProductCard(produk) {
   const harga = document.createElement("p");
   harga.classList.add("price");
 
-  const hargaNormal = Number(produk.price) || 0;
-  const hargaPromo = Number(produk.promoPrice);
-  const adaPromo =
-    Number.isFinite(hargaPromo) && hargaPromo > 0 && hargaPromo < hargaNormal;
-
   if (adaPromo) {
     const hargaCoret = document.createElement("span");
     hargaCoret.classList.add("price-old");
@@ -224,28 +276,64 @@ function createProductCard(produk) {
   const actions = document.createElement("div");
   actions.classList.add("product-actions", "mt-auto");
 
+  const tombolTambah = document.createElement("button");
+  tombolTambah.type = "button";
+  tombolTambah.classList.add("btn", "btn-kopi", "add-to-cart");
+  tombolTambah.textContent =
+    stok.label === "Habis" ? "Stok habis" : "Tambah ke keranjang";
+  tombolTambah.setAttribute(
+    "aria-label",
+    stok.label === "Habis"
+      ? `${namaProduk} sedang habis`
+      : `Tambah ${namaProduk} ke keranjang`
+  );
+
+  if (stok.label === "Habis") {
+    tombolTambah.disabled = true;
+  }
+
   const tautanKontak = document.createElement("a");
-  tautanKontak.classList.add("btn", "btn-kopi");
+  tautanKontak.classList.add("product-link");
   tautanKontak.href = "kontak.html";
   tautanKontak.textContent = "Tanya produk";
   tautanKontak.setAttribute("aria-label", `Tanya produk ${namaProduk}`);
 
-  const ikon = document.createElement("i");
-  ikon.classList.add("bi", "bi-arrow-up-right");
-  ikon.setAttribute("aria-hidden", "true");
-  tautanKontak.append(ikon);
-
-  const tautanHarga = document.createElement("a");
-  tautanHarga.classList.add("product-link");
-  tautanHarga.href = "#harga-title";
-  tautanHarga.textContent = "Lihat daftar harga";
-
-  actions.append(tautanKontak, tautanHarga);
+  actions.append(tombolTambah, tautanKontak);
   body.append(top, judul, catatanKategori, deskripsi, harga, actions);
   card.append(body);
   kolom.append(card);
 
   return kolom;
+}
+
+function renderProdukUnggulan(items, pesan = "") {
+  if (!produkUnggulanGrid) return;
+
+  const unggulan = Array.isArray(items)
+    ? items.filter((produk) => produk.featured === true)
+    : [];
+
+  produkUnggulanGrid.replaceChildren();
+
+  if (unggulan.length === 0) {
+    const emptyState = document.createElement("p");
+    emptyState.classList.add("empty-state");
+    emptyState.textContent =
+      pesan ||
+      (katalogSiap
+        ? "Belum ada produk unggulan."
+        : "Memuat pilihan unggulan...");
+    produkUnggulanGrid.append(emptyState);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  unggulan.forEach((produk) => {
+    fragment.append(createProductCard(produk));
+  });
+
+  produkUnggulanGrid.append(fragment);
 }
 
 function renderProducts(items) {
@@ -300,6 +388,7 @@ async function loadProducts() {
   pesanError = "";
   setStatus("loading", "Memuat data produk...");
   perbaruiRingkasan([]);
+  renderProdukUnggulan([], "Memuat pilihan unggulan...");
 
   try {
     const response = await fetch(DATA_URL);
@@ -317,6 +406,7 @@ async function loadProducts() {
     products = data;
     katalogSiap = true;
     perbaruiProdukUnggulan();
+    renderProdukUnggulan(products);
     renderProducts(products);
 
     if (products.length === 0) {
@@ -335,6 +425,10 @@ async function loadProducts() {
 
     setStatus("error", `Gagal memuat produk: ${error.message}`);
     renderProducts([]);
+    renderProdukUnggulan(
+      [],
+      "Pilihan unggulan belum tersedia karena data gagal dimuat."
+    );
     perbaruiProdukUnggulan();
   }
 }

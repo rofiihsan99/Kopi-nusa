@@ -4,51 +4,74 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Hubungi Kopi Nusa untuk pertanyaan, pesanan, atau kemitraan. Kirim pesan lewat formulir kontak dan berlangganan newsletter." />
+  <meta name="theme-color" content="#0f172a" />
   <title>Kontak — Kopi Nusa Pekalongan</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    try {
+      if (localStorage.getItem("temaKopiNusa") === "gelap") {
+        document.documentElement.classList.add("dark-mode");
+      }
+    } catch (error) {}
+  </script>
   <script src="js/app.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
-  <header class="site-header">
-    <nav class="nav" aria-label="Navigasi utama">
+  <div class="utility-bar" role="region" aria-label="Info kedai dan waktu">
+    <div class="shell utility-inner">
+      <p class="utility-note">Kedai kopi lokal Pekalongan <span aria-hidden="true">·</span> Buka setiap hari 09.00–22.00 WIB</p>
       <div class="live-clock-widget" role="group" aria-label="Waktu operasional real-time">
+        <svg class="clock-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         <time id="live-clock-text" class="clock-text">Memuat waktu...</time>
-        <label for="timezone-select" class="sr-only">Pilih Zona Waktu</label>
+        <label for="timezone-select" class="sr-only">Pilih zona waktu</label>
         <select id="timezone-select" class="timezone-select" aria-label="Pilih zona waktu Indonesia">
           <option value="Asia/Jakarta" data-label="WIB" selected>WIB</option>
           <option value="Asia/Makassar" data-label="WITA">WITA</option>
           <option value="Asia/Jayapura" data-label="WIT">WIT</option>
         </select>
       </div>
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">N</span>
-        <span class="brand-word">Kopi Nusa</span>
-      </a>
-      <button type="button" id="toggle-tema" class="theme-icon-btn" aria-label="Aktifkan mode gelap" title="Ubah tema">🌙</button>
-      <ul>
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="tentang.html">Tentang Kami</a></li>
-        <li><a href="produk.html">Produk</a></li>
-        <li><a href="galeri.html">Galeri</a></li>
-        <li><a aria-current="page" href="kontak.html">Kontak</a></li>
-      </ul>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigasi utama">
+      <div class="shell nav-inner">
+        <a class="brand" href="index.html">Kopi Nusa</a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a aria-current="page" href="kontak.html">Kontak</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" id="toggle-tema" class="theme-toggle" aria-label="Mode gelap" aria-pressed="false" title="Ubah tema">
+            <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+            <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main id="konten" class="page page-contact">
-    <section class="contact-hero" aria-labelledby="kontak-title">
+    <section class="page-hero contact-hero" aria-labelledby="kontak-title">
       <div class="shell contact-layout">
         <div class="contact-aside">
-          <h1 id="kontak-title">Ngobrol dulu, <span>baru pesan.</span></h1>
-          <p>Sampaikan pertanyaan, kebutuhan pesanan, atau rencana kerja sama. Tim Kopi Nusa membalas melalui email atau WhatsApp pada jam operasional kedai.</p>
+          <h1 id="kontak-title">Ngobrol dulu, <span class="accent-text">baru pesan.</span></h1>
+          <p class="lead">Sampaikan pertanyaan, kebutuhan pesanan, atau rencana kerja sama. Tim Kopi Nusa membalas melalui email atau WhatsApp pada jam operasional kedai.</p>
 
           <dl class="contact-details">
             <div>
               <dt>Alamat</dt>
-              <dd>Jl. Angkatan No. 66, Pekalongan, Jawa Tengah</dd>
+              <dd><address>Jl. Angkatan No. 66, Pekalongan, Jawa Tengah</address></dd>
             </div>
             <div>
               <dt>Jam buka</dt>
@@ -60,8 +83,8 @@
             </div>
           </dl>
 
-          <a class="btn-whatsapp-solid" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+          <a class="btn btn-primary" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L4 20l1.2-4.3A8.4 8.4 0 1 1 21 11.5Z"/></svg>
             Chat WhatsApp
           </a>
         </div>
@@ -110,9 +133,9 @@
                 <fieldset class="topik-fieldset" aria-describedby="topik-error">
                   <legend>Topik Pertanyaan</legend>
                   <div class="radio-group">
-                    <label class="radio-option"><input type="radio" name="topik" value="pemesanan" required /> Pemesanan</label>
-                    <label class="radio-option"><input type="radio" name="topik" value="kemitraan" /> Kemitraan</label>
-                    <label class="radio-option"><input type="radio" name="topik" value="konsultasi" /> Konsultasi</label>
+                    <label class="radio-option"><input type="radio" name="topik" value="pemesanan" required /> <span>Pemesanan</span></label>
+                    <label class="radio-option"><input type="radio" name="topik" value="kemitraan" /> <span>Kemitraan</span></label>
+                    <label class="radio-option"><input type="radio" name="topik" value="konsultasi" /> <span>Konsultasi</span></label>
                   </div>
                 </fieldset>
               </div>
@@ -139,7 +162,7 @@
               <p id="setuju-error" class="field-error" aria-live="polite"></p>
             </div>
 
-            <button type="submit" class="btn-submit-full">Kirim Pesan</button>
+            <button type="submit" class="btn btn-primary btn-submit-full">Kirim Pesan</button>
           </form>
 
           <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
@@ -163,7 +186,7 @@
           <div class="newsletter-row">
             <label class="sr-only" for="newsletter-email">Email newsletter</label>
             <input id="newsletter-email" name="newsletterEmail" type="email" autocomplete="email" placeholder="email@contoh.com" required aria-describedby="newsletter-error" />
-            <button type="submit" class="btn-newsletter">Berlangganan</button>
+            <button type="submit" class="btn btn-gold btn-newsletter">Berlangganan</button>
             <button type="button" id="hapus-newsletter" class="btn-newsletter-hapus">Hapus</button>
           </div>
           <p id="newsletter-error" class="field-error" aria-live="polite"></p>
@@ -174,17 +197,15 @@
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-grid">
+    <div class="shell footer-main">
       <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true">N</span>
-          <span class="brand-word">Kopi Nusa</span>
-        </a>
+        <a class="brand brand-footer" href="index.html">Kopi Nusa</a>
         <p>Kedai kopi lokal Pekalongan. Diseduh setiap hari, untuk siapa saja yang mau singgah.</p>
       </div>
-      <nav class="footer-nav" aria-label="Navigasi footer">
-        <p class="footer-heading">Jelajahi</p>
-        <ul>
+
+      <nav class="footer-col" aria-label="Navigasi footer">
+        <h2 class="footer-title">Jelajahi</h2>
+        <ul class="footer-links">
           <li><a href="index.html">Beranda</a></li>
           <li><a href="tentang.html">Tentang Kami</a></li>
           <li><a href="produk.html">Produk</a></li>
@@ -192,16 +213,31 @@
           <li><a href="kontak.html">Kontak</a></li>
         </ul>
       </nav>
-      <div class="footer-visit">
-        <p class="footer-heading">Mampir</p>
-        <address>Jl. Angkatan No. 66, Pekalongan<br>Setiap hari, 09.00–22.00 WIB</address>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Mampir</h2>
+        <address>Jl. Angkatan No. 66,<br />Pekalongan, Jawa Tengah</address>
+        <p class="footer-hours">Setiap hari<br /><strong>09.00–22.00 WIB</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Pesan &amp; info</h2>
+        <ul class="footer-links">
+          <li><a href="produk.html">Katalog menu</a></li>
+          <li><a href="index.html#menu">Menu unggulan</a></li>
+          <li><a href="kontak.html">Kontak &amp; pesan</a></li>
+          <li><a href="galeri.html">Galeri kedai</a></li>
+        </ul>
       </div>
     </div>
+
     <div class="shell footer-bottom">
-      <p>&copy; 2025 Kopi Nusa.</p>
-      <p>Diseduh di Pekalongan.</p>
+      <p>&copy; 2026 Kopi Nusa. Diseduh di Pekalongan.</p>
+      <a class="back-top" href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <div id="notifikasi" class="notifikasi" role="status" aria-live="polite"></div>
 
   <script src="js/form.js" defer></script>
   <script src="js/newsletter.js" defer></script>
