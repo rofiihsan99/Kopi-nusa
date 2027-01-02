@@ -32,7 +32,7 @@ const productList = document.querySelector(".product-list");
 const pesanan = new Map();
 const DISKON_PROMO = 0.2;
 const KODE_PROMO = "KOPINUSA20";
-const NOMOR_WHATSAPP = "6281234567890";
+const NOMOR_WHATSAPP = "6281578019664";
 let promoAktif = false;
 
 function hitungRingkasan() {
